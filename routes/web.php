@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CartController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -25,8 +26,15 @@ Route::get('/admin/dashboard', function() {
 // Customer Dashboard
 Route::get('/customer/dashboard', function() {
     $products = \App\Models\Product::all();
-    return view('customer.dashboard', compact('products'));
+    return view('customers.dashboard', compact('products'));
 })->name('customer.dashboard');
+
+// Cart Routes (for Customer)
+Route::post('/cart/add', [CartController::class, 'addToCart'])->name('cart.add');
+Route::get('/cart', [CartController::class, 'viewCart'])->name('cart.view');
+Route::put('/cart/{id}', [CartController::class, 'updateCart'])->name('cart.update');
+Route::delete('/cart/{id}', [CartController::class, 'removeFromCart'])->name('cart.remove');
+Route::post('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
 
 // Resources (for Admin)
 Route::resource('customers', CustomerController::class);

@@ -1,26 +1,35 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-</head>
-<body>
-<h2>Login</h2>
+@extends('layouts.app')
+@section('title', 'Login')
 
-@if(session('error'))
-    <p style="color:red">{{ session('error') }}</p>
-@endif
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h3 class="text-center mb-3">Login</h3>
 
-<form method="POST" action="{{ route('login.post') }}">
-    @csrf
-    <label>Email:</label>
-    <input type="email" name="email" required><br><br>
+            @if(session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+            @endif
 
-    <label>Password:</label>
-    <input type="password" name="password" required><br><br>
+            <form method="POST" action="{{ route('login.post') }}">
+                @csrf
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
 
-    <button type="submit">Login</button>
-</form>
+                <div class="mb-3">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
 
-<p>Don't have an account? <a href="{{ route('register') }}">Register</a></p>
-</body>
-</html>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+
+            <p class="mt-3 text-center">
+                Don't have an account? <a href="{{ route('register') }}">Register</a>
+            </p>
+        </div>
+    </div>
+</div>
+@endsection
